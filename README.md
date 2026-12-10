@@ -105,11 +105,28 @@ MMM                ! _-RunPythonScript "/full/path/to/Mirror World.py" Both
 
 | Folder | Script | What it does |
 | --- | --- | --- |
-| `shank-trim-cutter` | `Shank Trim Cutter.py` | Adds a V-shaped cutting surface for trimming the shank where it runs into the top of the ring. It's always the same: a 90° V seen from the Front view, point at the world origin, opening upward, each side reaching 14 mm out and up, 5 mm thick front to back. It goes on layer `Cutting Objects` (created if missing), is named `Shank Trim Cutter`, and is left selected, ready for Split or BooleanSplit. Existing cutters are left alone. Size is set by `CUTTER_REACH` and `CUTTER_THICKNESS` at the top of the script. |
+| `shank-trim-cutter` | `Shank Trim Cutter.py` | Adds a V-shaped cutting surface for trimming the shank where it runs into the top of the ring. Shows a see-through preview you adjust before adding it, by typing values in the command-line options or dragging handles. It starts as a 90° V seen from the Front view, point at the world origin, opening upward, sides 19.8 mm long, 5 mm thick front to back. Enter adds it on layer `Cutting Objects` (created if missing), named `Shank Trim Cutter`, and leaves it selected, ready for Split or BooleanSplit. Esc adds nothing. Existing cutters are left alone. |
 
 ```
 STC                ! _-RunPythonScript "/full/path/to/Shank Trim Cutter.py"
 ```
+
+Options (click one or type its underlined letter, type a value, press Enter):
+
+| Option | What it sets |
+| --- | --- |
+| `Mirror` | On: both sides share one `Angle`. Off: `AngleL` and `AngleR` set each side. Turning it off keeps the current angles; turning it back on mirrors the right side's angle to the left. |
+| `Angle` / `AngleL` / `AngleR` | Each side's tilt in degrees from straight up. Left is negative, right is positive; 45 gives a 90° V. |
+| `Length` | How far each side runs along its slant from the point (shared by both sides). |
+| `Width` | Front-to-back thickness along world Y, centered on Y=0. |
+| `Drop` | Height of the point above (+) or below (-) the world origin. |
+
+Handles: press on one, drag, and let go. Each changes one setting only:
+yellow (middle of each side) = Angle, red (middle of each top edge) = Length,
+blue (front end of the point) = Width, white (the point) = Drop. A view shows
+only the handles that can move in it, so the Front view has no Width handle
+and the Top view shows only Width. The settings are remembered for the next
+run until Rhino is closed.
 
 ### Layers
 
