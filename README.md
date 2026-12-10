@@ -101,6 +101,16 @@ MMY                ! _-RunPythonScript "/full/path/to/Mirror World.py" Y
 MMM                ! _-RunPythonScript "/full/path/to/Mirror World.py" Both
 ```
 
+### Cutters
+
+| Folder | Script | What it does |
+| --- | --- | --- |
+| `shank-trim-cutter` | `Shank Trim Cutter.py` | Adds a V-shaped cutting surface for trimming the shank where it runs into the top of the ring. It's always the same: a 90° V seen from the Front view, point at the world origin, opening upward, each side reaching 14 mm out and up, 5 mm thick front to back. It goes on layer `Cutting Objects` (created if missing), is named `Shank Trim Cutter`, and is left selected, ready for Split or BooleanSplit. Existing cutters are left alone. Size is set by `CUTTER_REACH` and `CUTTER_THICKNESS` at the top of the script. |
+
+```
+STC                ! _-RunPythonScript "/full/path/to/Shank Trim Cutter.py"
+```
+
 ### Layers
 
 | Folder | Script | What it does |
